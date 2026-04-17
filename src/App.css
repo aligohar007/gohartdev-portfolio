@@ -1,0 +1,238 @@
+
+:root{
+  --primary: #ff0000;
+  --primary-hover: #ff3333;
+}
+
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+html.light {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.cursor-blink {
+  border-right: 2px solid rgba(248, 113, 113, 0.95);
+  animation: blink 1.2s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  0%, 100% {
+    border-color: transparent;
+  }
+  50% {
+    border-color: rgba(248, 113, 113, 0.95);
+  }
+}
+
+.animate-hero-background {
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.22), rgba(185, 28, 28, 0.16), rgba(0, 0, 0, 0.1));
+  background-size: 400% 400%;
+  animation: gradient-pan 18s ease infinite;
+}
+
+@keyframes gradient-pan {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Swiper testimonial navigation and pagination colors */
+.swiper-button-next,
+.swiper-button-prev {
+  color: #ef4444;
+}
+
+@media screen and (max-width: 640px) {
+  .swiper-button-next,
+  .swiper-button-prev {
+    width: 25px;
+    height: 25px;
+  }
+
+  .swiper-button-next::after,
+  .swiper-button-prev::after {
+    font-size: 12px;
+    color: #ef4444;
+  }
+}
+.swiper-pagination-bullet {
+  background: rgba(248, 113, 113, 0.45);
+}
+
+.swiper-pagination-bullet-active {
+  background: #ef4444;
+}
+
+/* Skills slider highlight and animated bars */
+.skills-slider-wrapper .swiper-pagination-bullet {
+  background: rgba(248, 113, 113, 0.35);
+}
+
+.skills-slider-wrapper .swiper-pagination-bullet-active {
+  background: #ef4444;
+}
+
+.skill-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.swiper-slide-active .skill-card {
+  transform: scale(1.02);
+  box-shadow: 0 25px 60px rgba(239, 68, 68, 0.22);
+}
+
+.animate-skill-progress {
+  animation: progress-glow 2.5s ease infinite;
+}
+
+@keyframes progress-glow {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translateX(0%);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0.2;
+  }
+}
+
+
+
+/* Contact checkbox animated */
+.connect {
+    position: fixed;
+    right: 15px;
+    bottom: 20px;
+    z-index: 99999;
+}
+
+.connect .connect-btn {
+    background-color: var(--primary);
+    color: #fff;
+    font-size: 1.5rem;
+    padding: 1rem;
+    box-shadow: 0 0 0 0 #ff0000;
+    animation: connect 2s infinite;
+    pointer-events: all;
+}
+
+.connect .connect-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+.connect input[type=checkbox] {
+    height: 0;
+    width: 0;
+    display: none;
+}
+
+.connect label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    align-items: center;
+}
+
+.connect label div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50rem;
+    cursor: pointer;
+}
+
+.connect .connect-items {
+    display: none;
+    gap: 10px;
+    align-items: center;
+    transition: 0.3s;
+}
+
+.connect .connect-items .connect-item {
+    font-size: 2rem;
+    padding: 0.8rem;
+    transition: 0.3s;
+    box-shadow: var(--shadow);
+    display: inline-block;
+    text-decoration: none;
+    border-radius: 50px;
+    cursor: pointer;
+}
+
+.connect .connect-items .connect-item.whatsapp {
+    background-color: #30aa21;
+    color: #fff;
+}
+
+.connect .connect-items .connect-item.whatsapp:focus,
+.connect .connect-items .connect-item.whatsapp:hover {
+    background-color: #249315;
+}
+
+.connect .connect-items .connect-item.messenger {
+    background-color: #0e71ee;
+    color: #fff;
+}
+
+.connect .connect-items .connect-item.messenger:focus,
+.connect .connect-items .connect-item.messenger:hover {
+    background-color: #1b6acb;
+}
+
+.connect .connect-items .connect-item.email,
+.connect .connect-items .connect-item.phone {
+    background-color: #fff;
+    color: #000;
+}
+
+.connect .connect-items .connect-item.email:focus,
+.connect .connect-items .connect-item.email:hover,
+.connect .connect-items .connect-item.phone:focus,
+.connect .connect-items .connect-item.phone:hover {
+    color: var(--primary);
+}
+
+.connect input:checked+label .connect-items {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+@keyframes connect {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(255, 82, 82, 0.7);
+    }
+    70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 20px rgba(255, 82, 82, 0);
+    }
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(255, 82, 82, 0);
+    }
+}
+
